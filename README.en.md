@@ -6,69 +6,241 @@
 
 An independent command-line manager for one [Mieru](https://github.com/enfein/mieru) server in Docker. Build the server, provision a login per device and display a share link or QR code over SSH. The menu and prompts are in Russian. The commands below work directly.
 
-## Install
+## Quick start
 
-Use Ubuntu or Debian with Bash, Python 3.9+, Git, a local Docker Engine and sudo. The build needs network access to GitHub, container registries and build dependencies. The manager installs missing `qrencode` through apt. Only one TCP port is supported.
-
-Download **Code → Download ZIP** and extract it outside `/opt/mieru`. From the extracted directory, review the code before granting root access.
+Use Ubuntu or Debian with Git, Docker Engine, Bash, Python 3.9+ and sudo. The default port is **35443/TCP** on all interfaces.
 
 ```bash
-less mieru.sh
-sha256sum -c SHA256SUMS
-bash mieru.sh --help
-sudo docker info
+git clone https://github.com/dfyzicka/mieru-manager.git
 ```
 
-Docker publishes the selected TCP port on all interfaces. Review your provider firewall and [Docker port filtering](https://docs.docker.com/engine/network/packet-filtering-firewalls/) first. The script does not change UFW.
+```bash
+cd mieru-manager
+```
 
-Choose one installation method. The default uses ipify or icanhazip to detect the outbound IPv4, TCP 35443 and login `mieru`.
+<details>
+<summary>Optional SHA-256 check before installation</summary>
+
+```bash
+sha256sum -c SHA256SUMS
+```
+
+Expect `mieru.sh: OK`. If it fails, stop and inspect the file.
+
+</details>
 
 ```bash
 sudo bash ./mieru.sh install
-# Alternatively, replace the example hostname and uncomment the next line.
-# sudo bash ./mieru.sh install vpn.example.com 35443 phone
-sudo mieru status
+```
+
+Once you see `RUNNING`, open the menu.
+
+```bash
+sudo mieru
+```
+
+<details>
+<summary>Install with a custom address or port</summary>
+
+Use this instead of the default install command. Replace the hostname, port (1025–65535) and login.
+
+```bash
+sudo bash ./mieru.sh install vpn.example.com 35443 phone
+```
+
+</details>
+
+<details>
+<summary>Dependencies, defaults and help</summary>
+
+Run outside `/opt/mieru`. The build needs GitHub and registry access. The script installs missing `qrencode` via apt, detects IPv4 via ipify or icanhazip and creates login `mieru` with a random password. Review your provider firewall and [Docker port filtering](https://docs.docker.com/engine/network/packet-filtering-firewalls/). UFW settings are unchanged.
+
+Help without root
+
+```bash
+bash mieru.sh --help
+```
+
+Check Docker
+
+```bash
+sudo docker info
+```
+
+</details>
+
+## Connect a phone
+
+Check the server address.
+
+```bash
 sudo mieru ip
 ```
 
-After `RUNNING`, check the advertised address. Scan `sudo mieru qr` or import `sudo mieru link` into a client supporting `mierus://`. Test from a separate network. **Both outputs contain a password.**
+Scan the QR code in a client that supports `mierus://`.
+
+```bash
+sudo mieru qr
+```
+
+Or copy the import link.
+
+```bash
+sudo mieru link
+```
+
+**The link and QR code contain a password.** Keep both private. Test over mobile data.
 
 ## Command reference
 
-![Russian terminal menu and address commands](docs/assets/menu.svg)
+Choose a menu number. If `mieru` is outside your PATH, use the full path.
 
-Run `sudo mieru` for the menu or use `sudo /usr/local/sbin/mieru` if it is outside your PATH.
+```bash
+sudo /usr/local/sbin/mieru
+```
 
-| Menu | Command | Purpose |
-|---|---|---|
-| 1 | `sudo mieru status` | Show image, endpoint and RPC status |
-| 2–3 | `sudo mieru link phone`, `sudo mieru qr phone` | Export a named profile |
-| 4 | `sudo mieru users` | List logins |
-| 5–6 | `sudo mieru add phone`, `sudo mieru delete phone` | Create or revoke access. Confirm deletion with DELETE |
-| 7–8 | `sudo mieru stats`, `sudo mieru restart` | View usage or restart the container |
-| 9 | `sudo mieru update` | Rebuild with the installed manager, preserving users, endpoint, port and metrics volume |
-| 10 | `sudo mieru remove` | Confirm with REMOVE to delete the deployment, data and menu |
-| 11 | `sudo mieru address` | Change the advertised address |
+![Menu and address commands](docs/assets/menu.svg)
 
-Adding or deleting users restarts the server. You cannot delete the final user. The first user's exports live in `/opt/mieru` as `client.json`, `clash-mieru.yaml` and `connection.txt`. Keep that directory private.
+<details>
+<summary>Status, usage and restart</summary>
 
-## Change addresses
+Server status
 
-Run `sudo mieru ip` to inspect the saved address. Pick one command below. Enter **y** to confirm. Example addresses must be replaced with yours.
+```bash
+sudo mieru status
+```
+
+Usage by user
+
+```bash
+sudo mieru stats
+```
+
+Restart and disconnect clients
+
+```bash
+sudo mieru restart
+```
+
+</details>
+
+<details>
+<summary>Users and device profiles</summary>
+
+User changes restart the container. The final login cannot be deleted. First-user exports are stored in `/opt/mieru` as `client.json`, `connection.txt` and `clash-mieru.yaml`.
+
+List logins
+
+```bash
+sudo mieru users
+```
+
+Add a laptop login
+
+```bash
+sudo mieru add laptop
+```
+
+Get the link
+
+```bash
+sudo mieru link laptop
+```
+
+Show the QR code
+
+```bash
+sudo mieru qr laptop
+```
+
+Revoke access after typing `DELETE`
+
+```bash
+sudo mieru delete laptop
+```
+
+</details>
+
+<details>
+<summary>Option 11 — IPv4 or hostname</summary>
+
+Choose one option. Only generated profiles change. Point the DNS A record to your server and update each device. If clients retain the hostname, future IP changes only require updating DNS and waiting for caches to expire. `ip auto` replaces the hostname.
+
+Open address settings
+
+```bash
+sudo mieru address
+```
+
+Detect IPv4 once
 
 ```bash
 sudo mieru ip auto
+```
+
+Replace the example IPv4
+
+```bash
 sudo mieru ip 203.0.113.10
+```
+
+Replace the example hostname
+
+```bash
 sudo mieru domain vpn.example.com
 ```
 
-Auto-detection is a one-time lookup and replaces a stored domain. Check the result against the public IP assigned to your VPS. Changes affect generated profiles only. Update client devices separately. If using a hostname, manage the A record with your DNS provider. Clients retaining the hostname can reconnect after DNS caches expire.
+</details>
 
 ## Maintenance
 
-From a newly downloaded copy, run `sudo bash ./mieru.sh menu-install` to replace only the manager on a recognized installation. Use `sudo bash ./mieru.sh update` to upgrade both. The script checks out the latest stable upstream tag if it matches v3.x.y and tests a temporary container before switching. Expect brief downtime. Rollback is best effort.
+To rebuild the server while keeping users, port, address and metrics, run
 
-**Destructive operation:** `sudo bash ./mieru.sh reset` requires RESET and replaces all credentials and metrics. It keeps the address but defaults to port 35443 and login mieru. Back up first.
+```bash
+sudo mieru update
+```
+
+<details>
+<summary>Upgrade the manager</summary>
+
+Get the latest code inside the cloned repository.
+
+```bash
+git pull --ff-only
+```
+
+For a menu-only upgrade without restarting the server, run
+
+```bash
+sudo bash ./mieru.sh menu-install
+```
+
+Alternatively, upgrade the manager and server together.
+
+```bash
+sudo bash ./mieru.sh update
+```
+
+</details>
+
+<details>
+<summary>Reset or remove the deployment</summary>
+
+**Reset** replaces credentials and metrics after you type `RESET`. It keeps the address but defaults to port 35443 and login `mieru`. Back up first.
+
+```bash
+sudo bash ./mieru.sh reset
+```
+
+**Removal** deletes the server, configuration, volume and menu after you type `REMOVE`.
+
+```bash
+sudo mieru remove
+```
+
+</details>
+
+The manager tests a temporary container before switching to the latest stable upstream release if its tag matches v3.x.y. Expect brief downtime. Rollback is best effort.
 
 [Backup and troubleshooting](docs/troubleshooting.md#english) · [Security](SECURITY.md) · [Tests and contributions](CONTRIBUTING.md)
 

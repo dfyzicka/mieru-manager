@@ -4,9 +4,13 @@ Run from the repository root on Linux without sudo. The tests use temporary file
 
 Из корня проекта в Linux без sudo запустите проверки. В тестах используются временные каталоги и имитация Docker и GitHub.
 
+Regenerate only after an intentional change to the manager.
+
 ```bash
-# Regenerate only after an intentional change to the manager
 sha256sum mieru.sh > SHA256SUMS
+```
+
+```bash
 bash tests/check.sh
 ```
 

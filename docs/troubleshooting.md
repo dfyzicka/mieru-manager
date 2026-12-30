@@ -18,9 +18,21 @@ sudo bash -c 'umask 077; tar -C /opt -czf "/root/mieru-$(date +%Y%m%d-%H%M%S).ta
 
 ```bash
 sudo docker ps -a --filter name=^/mita$
+```
+
+```bash
 sudo docker logs --tail 40 mita
+```
+
+```bash
 sudo timeout 10 docker exec mita mita status
+```
+
+```bash
 echo $?
+```
+
+```bash
 sudo docker port mita
 ```
 
@@ -37,6 +49,9 @@ sudo docker port mita
 
 ```bash
 sudo docker ps -a --filter name=mita
+```
+
+```bash
 sudo find /opt -maxdepth 1 -name '.mieru-old-*' -print
 ```
 
@@ -48,6 +63,6 @@ sudo find /opt -maxdepth 1 -name '.mieru-old-*' -print
 
 Before upgrades, use the backup command at the top of this page. The archive contains passwords and excludes the metrics volume, image and manager. Keep a protected copy off the server. There is no automated archive restore. Avoid overwriting a live installation.
 
-Run the diagnostic block above from another SSH session. Exit code 124 means the status check timed out. RUNNING confirms local RPC status. Check the advertised address, published TCP port, DNS and provider firewall separately. Missing historical metrics on first startup are expected if the server then reaches RUNNING.
+Run the diagnostic commands above from another SSH session. Exit code 124 means the status check timed out. RUNNING confirms local RPC status. Check the advertised address, published TCP port, DNS and provider firewall separately. Missing historical metrics on first startup are expected if the server then reaches RUNNING.
 
 After an interrupted upgrade, check the last two commands for old containers and backup directories. Preserve those until recovery is complete. Never use reset as a troubleshooting shortcut. Remove credentials, hostnames and IPs from reports.
