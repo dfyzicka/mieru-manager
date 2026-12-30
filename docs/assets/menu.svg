@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="532" viewBox="0 0 1000 532">
+<rect width="1000" height="532" rx="22" fill="#0c2536"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="21" fill="#fff1d2">
+<text x="36" y="52" fill="#ff8457">$ sudo mieru</text>
+<text x="960" y="52" text-anchor="end" fill="#9ccbbd">11 / 11</text>
+<path d="M36 78H964 M521 110V490" stroke="#375666"/>
+<text x="36" y="121" fill="#9ccbbd">MIERU   /   управление сервером</text>
+<text x="36" y="153" fill="#fff1d2">1 Статус</text>
+<text x="36" y="185" fill="#fff1d2">2 Ссылка</text>
+<text x="36" y="217" fill="#fff1d2">3 QR</text>
+<text x="36" y="249" fill="#fff1d2">4 Пользователи</text>
+<text x="36" y="281" fill="#fff1d2">5 Добавить</text>
+<text x="36" y="313" fill="#fff1d2">6 Удалить пользователя</text>
+<text x="36" y="345" fill="#fff1d2">7 Статистика</text>
+<text x="36" y="377" fill="#fff1d2">8 Перезапуск</text>
+<text x="36" y="409" fill="#fff1d2">9 Обновление</text>
+<text x="36" y="441" fill="#fff1d2">10 Удалить сервер</text>
+<text x="36" y="473" fill="#ff8457">11 Адрес клиентов — IPv4 или домен</text>
+<g transform="translate(560 121)"><text fill="#9ccbbd">11  /  IPv4 + DNS</text>
+<text y="74">vpn.example.com</text><text y="106" fill="#9ccbbd">TCP 35443</text>
+<path d="M0 140H400" stroke="#375666"/>
+<text y="191" font-size="19"><tspan fill="#ff8457">$ </tspan>sudo mieru ip</text><text y="240" font-size="19"><tspan fill="#ff8457">$ </tspan>sudo mieru ip auto</text><text y="289" font-size="19"><tspan fill="#ff8457">$ </tspan>sudo mieru ip 203.0.113.10</text><text y="338" font-size="19"><tspan fill="#ff8457">$ </tspan>sudo mieru domain vpn.example.com</text></g></g></svg>

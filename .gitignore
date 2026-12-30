@@ -1,0 +1,19 @@
+# Runtime data and credentials
+server.json
+state.json
+client.json
+clash-mieru.yaml
+connection.txt
+*.pb
+.env*
+*.key
+*.pem
+*.log
+*.bak
+*.tar*
+*.zip
+__pycache__/
+.venv/
+.DS_Store
+.vscode/
+.idea/
